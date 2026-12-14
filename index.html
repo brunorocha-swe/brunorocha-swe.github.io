@@ -18,9 +18,9 @@
   <meta name="twitter:image" content="https://brunorocha-swe.github.io/assets/images/social-preview.png">
   <title>Bruno Rocha | .NET Software Engineer</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261213">
-  <script src="js/i18n.js?v=20261213" defer></script>
-  <script src="js/main.js?v=20261213" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261213-2">
+  <script src="js/i18n.js?v=20261213-2" defer></script>
+  <script src="js/main.js?v=20261213-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,10 +42,10 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> .NET SOFTWARE ENGINEER</p>
         <h1 id="hero-title">Bruno Rocha<span class="name-period">.</span></h1>
-        <p class="hero-statement">I build backend systems for <span class="muted">retail and real-time operations.</span></p>
+        <p class="hero-statement">I build backends for <span class="muted">retail and real-time operations.</span></p>
         <p class="hero-description">At Pague Menos, I used caching and request aggregation to cut calls to downstream services by up to 90% on critical endpoints.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#projects">Explore case studies <span aria-hidden="true">↓</span></a>
           <a class="text-link resume-link" data-profile="resume" href="assets/Bruno-Rocha-Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta"><span>Based in Brazil</span><span aria-hidden="true">·</span><span>Open to remote opportunities</span></div>
@@ -53,55 +53,188 @@
       </div>
       <figure class="architecture">
         <img src="assets/images/order-system.svg" width="600" height="396" alt="Orders, Inventory, Payments and Notifications exchange events through RabbitMQ." fetchpriority="high">
-        <figcaption><a href="#orders">Explore the order processing system <span aria-hidden="true">↓</span></a></figcaption>
+        <figcaption><a href="#orders">Follow an order through a broker outage <span aria-hidden="true">↓</span></a></figcaption>
       </figure>
     </section>
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <div class="section-label">01 / SELECTED PROJECTS</div>
       <div class="section-heading">
-        <h2 id="projects-title">Personal projects</h2>
+        <h2 id="projects-title">Engineering case studies</h2>
         <a class="text-link" data-profile="github" href="https://github.com/brunorocha-swe">View GitHub profile <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="projects-grid">
-        <article class="project-card" id="orders">
-          <div class="project-type">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
-            <span>Open source · Distributed systems</span>
+      <div class="case-list">
+        <article class="case" id="orders" style="--ink: #c4a6ff">
+          <div class="case-lead">
+            <div>
+              <p class="project-type">Order Processing Platform</p>
+              <h3>Can I accept orders while RabbitMQ is down?</h3>
+              <p>I wanted the API to keep taking orders during a broker outage. The tricky part was what happened after recovery, when the same message could arrive twice.</p>
+              <div class="tags"><span>.NET 10</span><span>RabbitMQ</span><span>PostgreSQL</span><span>OpenTelemetry</span></div>
+              <div class="project-links"><a href="https://github.com/brunorocha-swe/Order-Processing-Platform" target="_blank" rel="noopener noreferrer">Full repository <span aria-hidden="true">↗</span></a> <a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Orders.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <figure class="sequence" aria-label="01 / Order processing">
+              <figcaption><span>01 / Order processing</span><b>Simulation</b></figcaption>
+              <ol>
+                <li>
+                  <button type="button" aria-pressed="true" aria-controls="orders-note-0">
+                    <span class="ordinal">01</span><span>POST /orders</span><code>201 Created</code>
+                  </button>
+                  <div class="step-text" id="orders-note-0"><strong>Order accepted</strong><p>The API saves the order and its event together. The customer can already check the status.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="orders-note-1">
+                    <span class="ordinal">02</span><span>Outbox</span><code>Pending</code>
+                  </button>
+                  <div class="step-text" id="orders-note-1"><strong>Broker offline</strong><p>RabbitMQ is down. The event stays in PostgreSQL until the relay can publish it.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="orders-note-2">
+                    <span class="ordinal">03</span><span>Inventory</span><code>×1</code>
+                  </button>
+                  <div class="step-text" id="orders-note-2"><strong>Message delivered twice</strong><p>The broker recovers. A lost confirmation triggers a retry. Inventory recognizes the event ID and reserves stock once.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="orders-note-3">
+                    <span class="ordinal">04</span><span>Orders</span><code>Confirmed</code>
+                  </button>
+                  <div class="step-text" id="orders-note-3"><strong>Order confirmed</strong><p>The simulated payment succeeds. Orders confirms the purchase and Notifications receives the event.</p></div>
+                </li>
+              </ol>
+              <div class="playback" hidden>
+                <button type="button" class="prev" aria-label="Previous step">←</button>
+                <span aria-live="polite"></span>
+                <button type="button" class="next">Next step <span aria-hidden="true">→</span></button>
+              </div>
+            </figure>
           </div>
-          <h3>Order Processing Platform</h3>
-          <p>Four services handle orders, inventory, payments and notifications. If a simulated payment fails, the system releases the reserved stock before cancelling the order.</p>
-          <div class="tags"><span>.NET 10</span><span>RabbitMQ</span><span>PostgreSQL</span><span>OpenTelemetry</span></div>
-          <details>
-            <summary>What happens if RabbitMQ goes offline?</summary>
-            <p>The API saves the order and its event in the same database transaction. A worker publishes pending events when RabbitMQ recovers. Consumers record processed message IDs so a retry cannot reserve stock twice.</p>
-            <div class="project-links">
-              <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture decisions <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Test results <span aria-hidden="true">↗</span></a>
+          <details class="study" id="orders-study">
+            <summary>Read the case study and watch the demo</summary>
+            <div class="study-body">
+              <div class="narrative">
+                <h4>Where an order could disappear</h4>
+                <p>If I wrote the order first and published the event next, a crash between those operations could leave inventory unaware of the sale. Publishing first could announce an order that never committed.</p>
+                <h4>One transaction per service</h4>
+                <p>I gave Orders, Inventory, Payments and Notifications separate databases. Each service writes its changes and outgoing events together. A relay waits for RabbitMQ to confirm publication before marking an event as sent.</p>
+                <h4>The cost of retrying</h4>
+                <p>A lost confirmation can cause a second delivery. I record incoming message IDs in the same transaction as the business change. This adds storage and cleanup work, but I can retry without reserving stock twice.</p>
+                <h4>A declined payment is different</h4>
+                <p>Retries help with temporary failures. For a declined payment, I need to undo a business action. The order stays in compensation until Inventory releases the stock, then Orders cancels it.</p>
+                <h4>What I verified locally</h4>
+                <p>I stopped RabbitMQ, submitted a fictional order and watched the outbox queue grow. After the broker restarted, that same order reached Confirmed. The recorded run passed 7 unit tests and 33 integration tests. These checks cover behavior under failure, not throughput.</p>
+              </div>
+              <div class="media">
+                <figure>
+                  <video controls muted playsinline preload="none" width="1280" height="720" data-film="orders" src="assets/video/orders-en.mp4" poster="assets/images/orders-en.jpg" aria-label="Can I accept orders while RabbitMQ is down?"></video>
+                  <figcaption>Silent walkthrough · The steps above provide the transcript.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/images/order-trace.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/order-trace.png" width="1280" height="720" loading="lazy" alt="A Grafana trace of a confirmed order across Orders, Inventory, Payments and Notifications">
+                    <figcaption>Grafana Tempo · Successful local order across four services <span aria-hidden="true">↗</span></figcaption>
+                  </a>
+                </figure>
+                <div class="project-links">
+                  <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture decisions <span aria-hidden="true">↗</span></a> <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Test results <span aria-hidden="true">↗</span></a> <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md" target="_blank" rel="noopener noreferrer">Demo guide <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="project-links">
-            <a href="https://github.com/brunorocha-swe/Order-Processing-Platform" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md" target="_blank" rel="noopener noreferrer">Demo guide <span aria-hidden="true">↗</span></a>
-            <a href="assets/images/order-trace.png" target="_blank" rel="noopener noreferrer">Grafana trace <span aria-hidden="true">↗</span></a>
-          </div>
         </article>
-        <article class="project-card" id="incidentops">
-          <div class="project-type">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
-            <span>Offline demo · Observability</span>
+        <article class="case" id="incidentops" style="--ink: #76e2cc">
+          <div class="case-lead">
+            <div>
+              <p class="project-type">IncidentOps</p>
+              <h3>What connects a 499 to a 504?</h3>
+              <p>I built an offline investigation tool to test a hunch. A cancellation at the gateway might be related to a timeout in payments. I wanted to see exactly which events supported that explanation.</p>
+              <div class="tags"><span>ASP.NET Core</span><span>MassTransit</span><span>RabbitMQ</span><span>EF Core</span><span>PostgreSQL</span></div>
+              <div class="project-links"><a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/tree/main/samples" target="_blank" rel="noopener noreferrer">Run the checks <span aria-hidden="true">↗</span></a> <a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/IncidentOps.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <figure class="sequence" aria-label="02 / Incident investigation">
+              <figcaption><span>02 / Incident investigation</span><b>Simulation</b></figcaption>
+              <ol>
+                <li>
+                  <button type="button" aria-pressed="true" aria-controls="incidentops-note-0">
+                    <span class="ordinal">01</span><span>payment-api</span><code>504</code>
+                  </button>
+                  <div class="step-text" id="incidentops-note-0"><strong>Authorization times out</strong><p>A fictional trace shows a payment request exceeding its deadline. That tells me where to look first.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="incidentops-note-1">
+                    <span class="ordinal">02</span><span>edge-gateway</span><code>499</code>
+                  </button>
+                  <div class="step-text" id="incidentops-note-1"><strong>Client cancels</strong><p>The gateway records a cancellation and an upstream 504. Both signals share a trace ID.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="incidentops-note-2">
+                    <span class="ordinal">03</span><span>catalog-api</span><code>200</code>
+                  </button>
+                  <div class="step-text" id="incidentops-note-2"><strong>Separate unrelated signals</strong><p>A healthy catalog response falls in the same time window. It has no matching trace ID, so it stays out of the hypothesis.</p></div>
+                </li>
+                <li>
+                  <button type="button" aria-pressed="false" aria-controls="incidentops-note-3">
+                    <span class="ordinal">04</span><span>Trace ID</span><code>5 / 6</code>
+                  </button>
+                  <div class="step-text" id="incidentops-note-3"><strong>Review the hypothesis</strong><p>Five signals share the trace. The timeout may explain the cancellation. The cause of the slowdown is still unknown.</p></div>
+                </li>
+              </ol>
+              <div class="playback" hidden>
+                <button type="button" class="prev" aria-label="Previous step">←</button>
+                <span aria-live="polite"></span>
+                <button type="button" class="next">Next step <span aria-hidden="true">→</span></button>
+              </div>
+            </figure>
           </div>
-          <h3>IncidentOps</h3>
-          <p>An incident investigation tool that builds a timeline from fictional logs, traces and HTTP responses. Each simulated hypothesis links back to the evidence that supports it.</p>
-          <div class="tags"><span>.NET 10</span><span>EF Core</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
-          <details>
-            <summary>How does an interrupted investigation resume?</summary>
-            <p>The worker saves the evidence before analysis. If processing stops, it reuses that checkpoint on the next attempt. In the offline demo, a rule-based provider uses shared trace IDs to connect HTTP 504 timeouts to 499 cancellations.</p>
+          <details class="study" id="incidentops-study">
+            <summary>Read the case study and watch the demo</summary>
+            <div class="study-body">
+              <div class="narrative">
+                <h4>Start with the evidence</h4>
+                <p>A 499 tells me the client went away. It doesn’t tell me why. I built a scenario with six fictional signals from logs, traces and HTTP responses. Five share a trace ID. One healthy catalog response tests whether the investigation gets distracted by timing alone.</p>
+                <h4>A durable request</h4>
+                <p>Instead of holding the HTTP request open, I return 202 after saving the investigation request and outbox event. MassTransit delivers it through RabbitMQ. A worker normalizes the evidence, saves a checkpoint in PostgreSQL and runs the analysis.</p>
+                <h4>Why I save a checkpoint</h4>
+                <p>Restarting from scratch could collect a different set of events. I persist the whole batch before analysis, even when it’s empty. After an interruption the worker reuses that batch and commits findings and final status together.</p>
+                <h4>What the report can claim</h4>
+                <p>An offline rules engine proposes a link between timeout and cancellation. Each finding references evidence IDs. A shared trace supports the hypothesis, but it cannot establish why payments slowed down. I would check dependency latency and retry timing next.</p>
+                <h4>How I tested recovery</h4>
+                <p>The recorded local run passed 69 unit tests and 100 integration tests. Cases included interruption after collection, duplicate execution and empty evidence. Concurrent workers may still repeat analysis calls. A paid provider would need additional cost controls.</p>
+              </div>
+              <div class="media">
+                <figure>
+                  <video controls muted playsinline preload="none" width="1280" height="720" data-film="incidentops" src="assets/video/incidentops-en.mp4" poster="assets/images/incidentops-en.jpg" aria-label="What connects a 499 to a 504?"></video>
+                  <figcaption>Silent walkthrough · The steps above provide the transcript.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/images/incident-checks.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/incident-checks.png" width="1280" height="720" loading="lazy" alt="Five passing checks for checkpoint recovery, trace matching and report integrity in the standalone example">
+                    <figcaption>Console · Independent C# example with fictional signals <span aria-hidden="true">↗</span></figcaption>
+                  </a>
+                </figure>
+                <div class="project-links">
+                  <a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Program.cs" target="_blank" rel="noopener noreferrer">Example tests <span aria-hidden="true">↗</span></a> <a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/tree/main/samples" target="_blank" rel="noopener noreferrer">Run locally <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
           </details>
         </article>
+      </div>
+      <div class="section-heading more-heading">
+        <h2>More projects</h2>
+        <a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/tree/main/samples" target="_blank" rel="noopener noreferrer">Run all six C# examples <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="sample-note">Each C# example isolates one decision using fictional data in memory. The full order platform is also open source.</p>
+      <div class="projects-grid">
         <article class="project-card" id="radar">
           <div class="project-type">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12l9-9M12 11v2"/></svg>
             <span>Local project · Automation</span>
+          </div>
+          <div class="flow">
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9h10M7 13h6"/></svg><span>Offer</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-.01 0M12 7v5l3 2"/></svg><span>Timeout</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span>Review</span></div>
           </div>
           <h3>Radar de Ofertas</h3>
           <p>A platform for reviewing and scheduling affiliate deals. It groups book listings by ISBN, tracks verified prices and updates the review queue in real time.</p>
@@ -109,12 +242,21 @@
           <details>
             <summary>How do you avoid duplicate posts?</summary>
             <p>Each offer and destination pair has a unique key. If Telegram times out after a send, the worker flags the delivery for review. An operator checks the channel before deciding whether to retry.</p>
+            <p>I could retry every timeout, but a lost receipt can hide a successful post. In the C# example, a second send stays blocked until an operator confirms that the post is missing.</p>
           </details>
+          <div class="project-links"><a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Offers.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="project-card" id="jobagent">
           <div class="project-type">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 20H5V3h10l4 4v4M14 3v5h5M8 9h3M8 13h2M19.5 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M18.5 18.5l3 3"/></svg>
             <span>Local project · Search</span>
+          </div>
+          <div class="flow">
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM9 10h6M9 14h6M9 18h4"/></svg><span>Documents</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg><span>Keywords</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 6-6"/></svg><span>Sources</span></div>
           </div>
           <h3>JobAgent AI</h3>
           <p>A job search workspace that ranks openings against a professional profile. Hybrid search finds relevant passages in career documents and keeps a link to each source.</p>
@@ -122,12 +264,21 @@
           <details>
             <summary>What if the local model is unavailable?</summary>
             <p>Keyword search stays available while Ollama is offline. Documents can be reprocessed later to add embeddings. I keep the matching score separate from the suggested passages so the same inputs produce the same score.</p>
+            <p>Requiring an embedding for every lookup would make an offline model a single point of failure. In the sample, removing all similarity scores still returns the original source for a matching keyword.</p>
           </details>
+          <div class="project-links"><a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Search.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="project-card" id="portaria">
           <div class="project-type">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V4l10-2v19M15 9h4v12M9 7h2M9 11h2M9 15h2"/></svg>
             <span>MVP · Residential operations</span>
+          </div>
+          <div class="flow">
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></svg><span>Batch</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Lock</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h14v18l-4-3-3 3-3-3-4 3zM8 10l3 3 5-5"/></svg><span>Receipt</span></div>
           </div>
           <h3>Portaria</h3>
           <p>A web app for residential buildings. Staff can register deliveries, release multiple packages in one step and track visits. Each building has its own records and access permissions.</p>
@@ -135,12 +286,21 @@
           <details>
             <summary>What if two people release the same package?</summary>
             <p>PostgreSQL locks the selected deliveries in a consistent order. If another operator has already released one package, the entire batch rolls back. Repeating a completed request with the same key returns the original receipt.</p>
+            <p>Checking each package before starting the transaction leaves a gap for another operator. I put validation and release in the same transaction. The standalone example races 16 callers for one package and checks that only one succeeds.</p>
           </details>
+          <div class="project-links"><a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Pickup.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="project-card" id="podcast">
           <div class="project-type">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M7 4v4M12 4v4M17 4v4M10 11l5 3-5 3z"/></svg>
             <span>Local project · Video processing</span>
+          </div>
+          <div class="flow">
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM10 8l6 4-6 4z"/></svg><span>Base clip</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Overlay</span></div>
+            <i aria-hidden="true">→</i>
+            <div><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 13v7h18v-7M12 16V3M7 8l5-5 5 5"/></svg><span>Export</span></div>
           </div>
           <h3>Podcast Studios</h3>
           <p>A desktop studio that turns long recordings into clips. Transcription, framing and rendering run locally, with a review step for subtitles and video crops.</p>
@@ -148,7 +308,9 @@
           <details>
             <summary>How does the editor reuse previous work?</summary>
             <p>I split video processing into stages. Changing the subscription animation reuses the extracted clip, framing, subtitles and opening sequence. Removing the overlay restores the base video without encoding it again.</p>
+            <p>Rendering from the source for every edit would repeat expensive work. The sample changes the crop to rebuild dependent stages, then removes just the overlay to reuse the base clip without encoding it again.</p>
           </details>
+          <div class="project-links"><a href="https://github.com/brunorocha-swe/brunorocha-swe.github.io/blob/main/samples/Video.cs" target="_blank" rel="noopener noreferrer">C# example <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
@@ -164,10 +326,10 @@
     <section class="section container about" id="about" aria-labelledby="about-title">
       <div class="section-label">03 / ABOUT</div>
       <div class="about-grid">
-        <h2 id="about-title">About me</h2>
+        <h2 id="about-title">How I approach a problem</h2>
         <div class="about-copy">
-          <p>I’m a software engineer based in Brazil. I’ve built APIs for retail, tracked vehicles in real time and worked on cutting the time people spend waiting for critical screens to load.</p>
-          <p>I use personal projects to explore problems I encounter in backend development. Two questions I keep coming back to are how to recover a job after a crash and how to tell what happened from the traces it left behind.</p>
+          <p>When a screen is slow, I start by following one request. Which calls repeat? Which ones can run together? At Pague Menos, caching responses and grouping requests cut downstream calls by up to 90% on critical endpoints.</p>
+          <p>In my own projects, I like to interrupt a workflow halfway through. If the broker goes down or a worker stops, what will the next attempt find? That question guides what I persist, what I trace and which failures I turn into tests.</p>
         </div>
       </div>
     </section>

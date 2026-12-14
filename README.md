@@ -8,6 +8,15 @@ Abra `index.html` no navegador. Para servir a pasta por HTTP, execute `python -m
 
 O conteúdo inicial está em inglês. O seletor EN/PT salva a preferência no navegador quando há armazenamento local disponível. Os links, o currículo e as perguntas técnicas funcionam mesmo com JavaScript desativado.
 
+## Estudos de caso e código
+
+- [Order Processing Platform](https://brunorocha-swe.github.io/#orders-study) acompanha um pedido durante a indisponibilidade do broker.
+- [IncidentOps](https://brunorocha-swe.github.io/#incidentops-study) investiga a relação entre respostas HTTP 504 e cancelamentos 499.
+
+Os dois estudos têm simulações interativas e vídeos de 22 segundos em português e inglês. As cenas usam dados fictícios. Os resultados citados para as implementações completas vêm das execuções registradas nos projetos. No IncidentOps, a execução local da fase 4 registrou 69 testes unitários e 100 de integração aprovados.
+
+Para experimentar as decisões técnicas dos seis projetos, execute `dotnet run --project samples` na raiz. Veja [os exemplos independentes em C#](samples/README.md) e as [19 verificações](samples/Program.cs). Os exemplos usam dados em memória. A imagem `assets/images/incident-checks.png` apresenta as cinco linhas do console referentes ao IncidentOps nessa execução separada.
+
 ## Projetos apresentados
 
 | Projeto | Decisão técnica em destaque |
@@ -24,6 +33,17 @@ O Order Processing Platform tem [guia de demonstração](https://github.com/brun
 As descrições dos outros cinco projetos se baseiam nas implementações e na documentação locais. Não há links para repositórios privados. O IncidentOps usa evidências fictícias e análise simulada. O Portaria é um MVP.
 
 Os números de experiência profissional seguem o currículo em inglês. A plataforma de varejo atende mais de 22 milhões de clientes ativos. A redução de até 90% se refere às chamadas a outros serviços em endpoints críticos na Pague Menos. A redução de 40% a 80% se refere ao carregamento de telas críticas na Compnet.
+
+## Recursos visuais
+
+A fonte [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk) acompanha sua [licença SIL OFL 1.1](assets/fonts/OFL.txt). Os diagramas usam SVG e CSS.
+
+Os vídeos, as capas e a imagem dos testes já estão no repositório. Para atualizar esses arquivos após alterar as etapas ou os exemplos, use Node.js com o módulo Playwright, Microsoft Edge, FFmpeg com libx264 e o SDK .NET. Execute na raiz do projeto em um ambiente de desenvolvimento.
+
+```sh
+dotnet build samples -c Release
+node tools/render.cjs
+```
 
 ## Manutenção
 

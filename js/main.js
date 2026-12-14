@@ -98,3 +98,54 @@ updateScrollState();
 
 document.addEventListener("toggle", updateScrollState, true);
 document.addEventListener("languagechange", () => requestAnimationFrame(updateScrollState));
+
+document.querySelectorAll(".sequence").forEach(sequence => {
+  const steps = [...sequence.querySelectorAll("li button")];
+  const controls = sequence.querySelector(".playback");
+  const counter = controls.querySelector("[aria-live]");
+  let current = 0;
+
+  function select(index) {
+    current = (index + steps.length) % steps.length;
+    steps.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
+    counter.textContent = (current + 1) + " / " + steps.length;
+    const text = steps[current].nextElementSibling;
+    counter.setAttribute("aria-label", counter.textContent + " · " + text.innerText);
+  }
+
+  steps.forEach((step, i) => step.addEventListener("click", () => select(i)));
+  controls.querySelector(".prev").addEventListener("click", () => select(current - 1));
+  controls.querySelector(".next").addEventListener("click", () => select(current + 1));
+  sequence.classList.add("ready");
+  controls.hidden = false;
+  select(0);
+  document.addEventListener("languagechange", () => select(current));
+});
+
+function setFilmLanguage() {
+  const locale = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+  document.querySelectorAll("video[data-film]").forEach(video => {
+    const name = video.dataset.film + "-" + locale;
+    if (video.getAttribute("src") === "assets/video/" + name + ".mp4") return;
+    video.poster = "assets/images/" + name + ".jpg";
+    video.src = "assets/video/" + name + ".mp4";
+  });
+}
+setFilmLanguage();
+document.addEventListener("languagechange", setFilmLanguage);
+
+document.querySelectorAll(".study").forEach(study => {
+  study.addEventListener("toggle", () => {
+    if (!study.open) study.querySelector("video").pause();
+  });
+});
+
+function revealStudy() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches(".study")) {
+    target.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", revealStudy);
+revealStudy();
