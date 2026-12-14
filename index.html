@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121017">
-  <meta name="description" content=".NET Software Engineer focused on scalable backend systems, distributed architectures and high-performance applications.">
+  <meta name="description" content="Bruno Rocha, .NET software engineer in Brazil. Backend systems for retail, real-time vehicle tracking and event-driven order processing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brunorocha-swe.github.io/">
   <link rel="canonical" href="https://brunorocha-swe.github.io/">
   <meta property="og:title" content="Bruno Rocha | .NET Software Engineer">
-  <meta property="og:description" content="Building scalable backend systems and distributed applications.">
+  <meta property="og:description" content="Bruno Rocha, .NET software engineer in Brazil. Backend systems for retail, real-time vehicle tracking and event-driven order processing.">
   <meta property="og:image" content="https://brunorocha-swe.github.io/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,9 +18,9 @@
   <meta name="twitter:image" content="https://brunorocha-swe.github.io/assets/images/social-preview.png">
   <title>Bruno Rocha | .NET Software Engineer</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261018-2">
-  <script src="js/i18n.js?v=20261018-2" defer></script>
-  <script src="js/main.js?v=20261018-2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261213">
+  <script src="js/i18n.js?v=20261213" defer></script>
+  <script src="js/main.js?v=20261213" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
       </div>
       <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#projects">Projects</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#stack">Stack</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -42,58 +42,150 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> .NET SOFTWARE ENGINEER</p>
         <h1 id="hero-title">Bruno Rocha<span class="name-period">.</span></h1>
-        <p class="hero-statement">Building scalable<br> backend systems<span class="muted"> and<br> distributed applications.</span></p>
-        <p class="hero-description">I work where architecture meets production. Focused on reliable APIs, distributed workflows, and performance at scale.</p>
-        <div class="hero-actions"><a class="button primary" href="#projects">View projects <span aria-hidden="true">↗</span></a><a class="text-link resume-link" data-profile="resume" aria-disabled="true">Download resume <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-meta"><span>Based in Brazil</span><span class="meta-divider">/</span><span>Open to remote opportunities</span></div>
-        <div class="social-links"><a data-profile="github" aria-disabled="true">GitHub ↗</a><a data-profile="linkedin" aria-disabled="true">LinkedIn ↗</a></div>
+        <p class="hero-statement">I build backend systems for <span class="muted">retail and real-time operations.</span></p>
+        <p class="hero-description">At Pague Menos, I used caching and request aggregation to cut calls to downstream services by up to 90% on critical endpoints.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+          <a class="text-link resume-link" data-profile="resume" href="assets/Bruno-Rocha-Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta"><span>Based in Brazil</span><span aria-hidden="true">·</span><span>Open to remote opportunities</span></div>
+        <div class="social-links"><a data-profile="github" href="https://github.com/brunorocha-swe">GitHub ↗</a><a data-profile="linkedin" href="https://www.linkedin.com/in/bruno-rocha--">LinkedIn ↗</a></div>
       </div>
-      <figure class="hero-trace">
-        <div class="visual-topline"><span><i class="status-dot"></i> A REAL DISTRIBUTED TRACE</span><span>04 SERVICES</span></div>
-        <a href="assets/images/order-trace.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full order-processing trace"><img src="assets/images/order-trace.png" width="1280" height="720" alt="Grafana Tempo trace showing an order flowing through Orders, Inventory, Payments, and Notifications" fetchpriority="high"></a>
-        <figcaption><span>Order processing platform</span><p>A local demo with fictional orders. Follow the request across four services.</p><a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md" target="_blank" rel="noopener noreferrer">Explore the walkthrough ↗</a></figcaption>
+      <figure class="architecture">
+        <img src="assets/images/order-system.svg" width="600" height="396" alt="Orders, Inventory, Payments and Notifications exchange events through RabbitMQ." fetchpriority="high">
+        <figcaption><a href="#orders">Explore the order processing system <span aria-hidden="true">↓</span></a></figcaption>
       </figure>
-      <a class="scroll-cue" href="#about"><span>↓</span> EXPLORE THE DETAILS</a>
     </section>
-    <div class="expertise-strip"><div class="container"><span>BACKEND ENGINEERING</span><i>✳</i><span>DISTRIBUTED SYSTEMS</span><i>✳</i><span>PERFORMANCE</span><i>✳</i><span>RELIABILITY</span></div></div>
-    <section class="section container about" id="about" aria-labelledby="about-title">
-      <div class="section-label"><span>01 / ABOUT</span><span>A LITTLE CONTEXT</span></div>
-      <div class="about-grid"><h2 id="about-title">Thoughtful architecture.<br><span class="muted">Reliable software.</span></h2><div class="about-copy"><p>I’m a software engineer specializing in the .NET ecosystem, with experience building and maintaining backend platforms used by millions of people.</p><p>My work centers on the systems behind the interface: clear API contracts, asynchronous processing, and applications that stay observable and performant as they grow.</p><div class="focus-list"><span>Backend engineering</span><span>API design</span><span>Distributed systems</span><span>Cloud applications</span><span>Event-driven architecture</span><span>Observability</span></div></div></div>
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-label">01 / SELECTED PROJECTS</div>
+      <div class="section-heading">
+        <h2 id="projects-title">Personal projects</h2>
+        <a class="text-link" data-profile="github" href="https://github.com/brunorocha-swe">View GitHub profile <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card" id="orders">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+            <span>Open source · Distributed systems</span>
+          </div>
+          <h3>Order Processing Platform</h3>
+          <p>Four services handle orders, inventory, payments and notifications. If a simulated payment fails, the system releases the reserved stock before cancelling the order.</p>
+          <div class="tags"><span>.NET 10</span><span>RabbitMQ</span><span>PostgreSQL</span><span>OpenTelemetry</span></div>
+          <details>
+            <summary>What happens if RabbitMQ goes offline?</summary>
+            <p>The API saves the order and its event in the same database transaction. A worker publishes pending events when RabbitMQ recovers. Consumers record processed message IDs so a retry cannot reserve stock twice.</p>
+            <div class="project-links">
+              <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture decisions <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer">Test results <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <div class="project-links">
+            <a href="https://github.com/brunorocha-swe/Order-Processing-Platform" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md" target="_blank" rel="noopener noreferrer">Demo guide <span aria-hidden="true">↗</span></a>
+            <a href="assets/images/order-trace.png" target="_blank" rel="noopener noreferrer">Grafana trace <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-card" id="incidentops">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+            <span>Offline demo · Observability</span>
+          </div>
+          <h3>IncidentOps</h3>
+          <p>An incident investigation tool that builds a timeline from fictional logs, traces and HTTP responses. Each simulated hypothesis links back to the evidence that supports it.</p>
+          <div class="tags"><span>.NET 10</span><span>EF Core</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
+          <details>
+            <summary>How does an interrupted investigation resume?</summary>
+            <p>The worker saves the evidence before analysis. If processing stops, it reuses that checkpoint on the next attempt. In the offline demo, a rule-based provider uses shared trace IDs to connect HTTP 504 timeouts to 499 cancellations.</p>
+          </details>
+        </article>
+        <article class="project-card" id="radar">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12l9-9M12 11v2"/></svg>
+            <span>Local project · Automation</span>
+          </div>
+          <h3>Radar de Ofertas</h3>
+          <p>A platform for reviewing and scheduling affiliate deals. It groups book listings by ISBN, tracks verified prices and updates the review queue in real time.</p>
+          <div class="tags"><span>ASP.NET Core</span><span>PostgreSQL</span><span>Quartz.NET</span><span>SignalR</span></div>
+          <details>
+            <summary>How do you avoid duplicate posts?</summary>
+            <p>Each offer and destination pair has a unique key. If Telegram times out after a send, the worker flags the delivery for review. An operator checks the channel before deciding whether to retry.</p>
+          </details>
+        </article>
+        <article class="project-card" id="jobagent">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 20H5V3h10l4 4v4M14 3v5h5M8 9h3M8 13h2M19.5 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M18.5 18.5l3 3"/></svg>
+            <span>Local project · Search</span>
+          </div>
+          <h3>JobAgent AI</h3>
+          <p>A job search workspace that ranks openings against a professional profile. Hybrid search finds relevant passages in career documents and keeps a link to each source.</p>
+          <div class="tags"><span>.NET 10</span><span>React</span><span>SQLite</span><span>Ollama</span></div>
+          <details>
+            <summary>What if the local model is unavailable?</summary>
+            <p>Keyword search stays available while Ollama is offline. Documents can be reprocessed later to add embeddings. I keep the matching score separate from the suggested passages so the same inputs produce the same score.</p>
+          </details>
+        </article>
+        <article class="project-card" id="portaria">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V4l10-2v19M15 9h4v12M9 7h2M9 11h2M9 15h2"/></svg>
+            <span>MVP · Residential operations</span>
+          </div>
+          <h3>Portaria</h3>
+          <p>A web app for residential buildings. Staff can register deliveries, release multiple packages in one step and track visits. Each building has its own records and access permissions.</p>
+          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>JavaScript</span></div>
+          <details>
+            <summary>What if two people release the same package?</summary>
+            <p>PostgreSQL locks the selected deliveries in a consistent order. If another operator has already released one package, the entire batch rolls back. Repeating a completed request with the same key returns the original receipt.</p>
+          </details>
+        </article>
+        <article class="project-card" id="podcast">
+          <div class="project-type">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M7 4v4M12 4v4M17 4v4M10 11l5 3-5 3z"/></svg>
+            <span>Local project · Video processing</span>
+          </div>
+          <h3>Podcast Studios</h3>
+          <p>A desktop studio that turns long recordings into clips. Transcription, framing and rendering run locally, with a review step for subtitles and video crops.</p>
+          <div class="tags"><span>.NET 10</span><span>Blazor</span><span>Node.js</span><span>Python</span></div>
+          <details>
+            <summary>How does the editor reuse previous work?</summary>
+            <p>I split video processing into stages. Changing the subscription animation reuses the extracted clip, framing, subtitles and opening sequence. Removing the overlay restores the base video without encoding it again.</p>
+          </details>
+        </article>
+      </div>
     </section>
     <section class="section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-label"><span>02 / EXPERIENCE</span><span>ENGINEERING IN PRODUCTION</span></div>
-      <div class="section-heading"><h2 id="experience-title">Built for real-world scale.</h2><p>From API design to production troubleshooting.</p></div>
-      <div class="experience-layout"><aside class="experience-aside"><span class="big-stat">22M<span>+</span></span><p>customers served by a platform<br>I contribute to</p><span class="small-label">SCALE BRINGS RESPONSIBILITY.</span></aside><div class="experience-timeline">
+      <div class="section-label"><span>02 / EXPERIENCE</span></div>
+      <div class="section-heading"><h2 id="experience-title">Professional experience</h2></div>
+      <div class="experience-layout"><aside class="experience-aside"><span class="big-stat">22M<span>+</span></span><p>customers served by a platform<br>I contribute to</p></aside><div class="experience-timeline">
         <article class="experience-card"><div class="role-heading"><div><p class="eyebrow">JUL 2025 — PRESENT · REMOTE</p><h3>Software Engineer · PerformaIT</h3><p class="muted">Client: Pague Menos</p></div></div><ul class="experience-points"><li>Reduced downstream service requests by up to 90% on critical endpoints through response caching and request aggregation, lowering infrastructure load and improving latency.</li><li>Maintain and evolve high-availability backend services for a retail platform serving 22M+ active customers nationwide.</li></ul><div class="tags"><span>.NET</span><span>ASP.NET Core</span><span>Azure</span><span>RabbitMQ</span><span>SQL Server</span><span>PostgreSQL</span><span>Docker</span></div></article>
         <article class="experience-card"><div class="role-heading"><div><p class="eyebrow">APR 2023 — JUN 2025 · HYBRID</p><h3>Software Engineer · Onset Tecnologia</h3><p class="muted">Client: Compnet</p></div></div><ul class="experience-points"><li>Cut load times on critical system screens by 40–80% with Redis and in-memory caching, while reducing database load.</li><li>Built real-time vehicle tracking with SignalR, streaming patrol unit locations with sub-second updates for operational monitoring.</li><li>Implemented route deviation detection with automated alerts and asynchronous event processing with RabbitMQ.</li></ul><div class="tags"><span>.NET</span><span>Redis</span><span>SignalR</span><span>RabbitMQ</span><span>Azure</span><span>Cosmos DB</span><span>Docker</span></div></article>
         <article class="experience-card"><div class="role-heading"><div><p class="eyebrow">FEB 2022 — SEP 2022 · REMOTE</p><h3>Software Engineer · Distrito</h3></div></div><ul class="experience-points"><li>Built REST APIs with ASP.NET Core and SQL Server using Clean Architecture and test-driven development.</li><li>Improved scalability and reliability through backend refactoring, query optimization, standardized validation, and automated tests.</li></ul><div class="tags"><span>ASP.NET Core</span><span>SQL Server</span><span>AWS</span><span>Kafka</span><span>Docker</span></div></article>
       </div></div>
     </section>
+    <section class="section container about" id="about" aria-labelledby="about-title">
+      <div class="section-label">03 / ABOUT</div>
+      <div class="about-grid">
+        <h2 id="about-title">About me</h2>
+        <div class="about-copy">
+          <p>I’m a software engineer based in Brazil. I’ve built APIs for retail, tracked vehicles in real time and worked on cutting the time people spend waiting for critical screens to load.</p>
+          <p>I use personal projects to explore problems I encounter in backend development. Two questions I keep coming back to are how to recover a job after a crash and how to tell what happened from the traces it left behind.</p>
+        </div>
+      </div>
+    </section>
     <section class="section container" id="stack" aria-labelledby="stack-title">
-      <div class="section-label"><span>03 / TOOLKIT</span><span>THE TOOLS BEHIND THE WORK</span></div>
-      <div class="section-heading"><h2 id="stack-title">A stack with purpose.</h2><p>Tools selected for the problem at hand.</p></div>
+      <div class="section-label">04 / TOOLKIT</div>
+      <div class="section-heading"><h2 id="stack-title">Technologies</h2></div>
       <div class="stack-grid">
-        <article class="stack-category"><span class="stack-number">01</span><h3>Backend</h3><p>C# · .NET · ASP.NET Core<br>REST APIs</p></article>
-        <article class="stack-category"><span class="stack-number">02</span><h3>Architecture</h3><p>Clean Architecture · DDD<br>Microservices · Event-driven architecture</p></article>
-        <article class="stack-category"><span class="stack-number">03</span><h3>Messaging &amp; real-time</h3><p>RabbitMQ · Kafka · SignalR</p></article>
-        <article class="stack-category"><span class="stack-number">04</span><h3>Databases &amp; caching</h3><p>SQL Server · PostgreSQL<br>Redis · Cosmos DB</p></article>
-        <article class="stack-category"><span class="stack-number">05</span><h3>Cloud &amp; delivery</h3><p>Azure · AWS · Docker · CI/CD</p></article>
-        <article class="stack-category"><span class="stack-number">06</span><h3>Observability &amp; testing</h3><p>Datadog · OpenTelemetry<br>Grafana · xUnit</p></article>
+        <article class="stack-category"><h3>Backend</h3><p>C# · .NET 10 · ASP.NET Core · EF Core</p></article>
+        <article class="stack-category"><h3>Architecture</h3><p>Modular monoliths · Microservices · Event-driven architecture</p></article>
+        <article class="stack-category"><h3>Messaging &amp; real-time</h3><p>RabbitMQ · Kafka · SignalR · Quartz.NET</p></article>
+        <article class="stack-category"><h3>Databases &amp; caching</h3><p>PostgreSQL · SQL Server · Redis · SQLite · Cosmos DB</p></article>
+        <article class="stack-category"><h3>Cloud &amp; delivery</h3><p>Azure · AWS · Docker · CI/CD</p></article>
+        <article class="stack-category"><h3>Observability &amp; testing</h3><p>Datadog · OpenTelemetry · Grafana Tempo · xUnit</p></article>
+        <article class="stack-category"><h3>Interfaces</h3><p>JavaScript · React · Blazor</p></article>
+        <article class="stack-category"><h3>Local processing</h3><p>Python · Node.js · Ollama</p></article>
       </div>
     </section>
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-label"><span>04 / SELECTED PROJECTS</span><span>IDEAS INTO SYSTEMS</span></div>
-      <div class="section-heading"><h2 id="projects-title">A closer look at the work.</h2><p>Implemented systems, documented decisions, and reproducible demos.</p></div>
-      <div class="projects-grid">
-        <article class="project-card project-wide featured-project">
-          <a class="project-trace" href="assets/images/order-trace.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full order-processing trace"><img src="assets/images/order-trace.png" width="1280" height="720" alt="Grafana Tempo trace showing an order flowing through Orders, Inventory, Payments, and Notifications" loading="lazy" decoding="async"></a>
-          <div class="project-body"><div><p class="project-type">IMPLEMENTED · OPEN SOURCE</p><h3>Order-Processing-Platform</h3><p>A .NET 10 backend demonstrating reliable event-driven order processing under partial failure, with a hand-written transactional outbox, idempotent inbox consumers, a compensating saga, bounded retries, dead-letter recovery, and distributed tracing.</p><p class="project-scope">Reproducible local demonstration with fictional orders and simulated payments; no production or load-test claims.</p></div><div><div class="tags"><span>.NET 10</span><span>RabbitMQ</span><span>PostgreSQL</span><span>Docker</span><span>OpenTelemetry</span><span>Grafana Tempo</span><span>xUnit</span></div><div class="project-links"><a href="https://github.com/brunorocha-swe/Order-Processing-Platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/brunorocha-swe/Order-Processing-Platform/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture ↗</a><a href="https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md" target="_blank" rel="noopener noreferrer">Demo guide ↗</a></div></div></div>
-        </article>
-      </div>
-    </section>
-    <section class="section container" id="engineering" aria-labelledby="engineering-title"><div class="section-label"><span>05 / ENGINEERING APPROACH</span><span>BEYOND THE CODE</span></div><h2 id="engineering-title">Good software holds up.</h2><div class="highlights-grid"><article><span class="highlight-icon" aria-hidden="true">↗</span><h3>Scalable APIs</h3><p>Designing and optimizing APIs for high-volume production environments.</p></article><article><span class="highlight-icon" aria-hidden="true">⌘</span><h3>Distributed systems</h3><p>Building asynchronous workflows using messaging, caching, and background processing.</p></article><article><span class="highlight-icon" aria-hidden="true">◎</span><h3>Production reliability</h3><p>Investigating incidents using logs, traces, and production telemetry.</p></article><article><span class="highlight-icon" aria-hidden="true">ϟ</span><h3>Performance</h3><p>Identifying bottlenecks across APIs, databases, and external integrations.</p></article></div></section>
-    <section class="github-section container" id="github" aria-labelledby="github-title"><div><p class="eyebrow">CODE TELLS THE REST OF THE STORY</p><h2 id="github-title">Explore the source.</h2><p>Take a look at the code, project structure, and engineering decisions.</p></div><a class="button secondary" data-profile="github" aria-disabled="true">View GitHub profile <span aria-hidden="true">↗</span></a></section>
-    <section class="contact section container" id="contact" aria-labelledby="contact-title"><div class="section-label"><span>06 / GET IN TOUCH</span><span>THE NEXT CHAPTER</span></div><div class="contact-grid"><div><p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p><h2 id="contact-title">Let’s build<br>something <em>reliable.</em></h2><p>I’m open to international opportunities and software engineering projects. If your team cares about well-built systems, let’s connect.</p><a class="button primary" data-profile="linkedin" aria-disabled="true">Let’s connect <span aria-hidden="true">↗</span></a></div><div class="contact-links"><a data-profile="linkedin" aria-disabled="true"><span>LinkedIn</span><span>Let’s connect ↗</span></a><a data-profile="github" aria-disabled="true"><span>GitHub</span><span>Explore my code ↗</span></a><p>Based in Brazil · Working across time zones</p></div></div></section>
+    <section class="contact section container" id="contact" aria-labelledby="contact-title"><div class="section-label"><span>05 / GET IN TOUCH</span></div><div class="contact-grid"><div><p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p><h2 id="contact-title">Let’s build<br>something <em>reliable.</em></h2><p>I’m open to international opportunities and software engineering projects. If your team cares about well-built systems, let’s connect.</p><a class="button primary" data-profile="linkedin" href="https://www.linkedin.com/in/bruno-rocha--">Let’s connect <span aria-hidden="true">↗</span></a></div><div class="contact-links"><a data-profile="linkedin" href="https://www.linkedin.com/in/bruno-rocha--"><span>LinkedIn</span><span>Let’s connect ↗</span></a><a data-profile="github" href="https://github.com/brunorocha-swe"><span>GitHub</span><span>Explore my code ↗</span></a><p>Based in Brazil · Working across time zones</p></div></div></section>
   </main>
   <footer class="container footer"><div><a class="footer-name" href="#home">Bruno Rocha<span>.</span></a><p>.NET Software Engineer</p></div><p>© <span id="year">2026</span> Bruno Rocha<br>Built with HTML, CSS and JavaScript.</p><a href="#home" class="back-top" aria-label="Back to top">↑</a></footer>
 </body>

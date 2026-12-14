@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 396" width="600" height="396">
+  <defs>
+    <linearGradient id="tile" x2=".9" y2="1">
+      <stop stop-color="#574570"/><stop offset="1" stop-color="#241d35"/>
+    </linearGradient>
+    <linearGradient id="wall">
+      <stop stop-color="#382c51"/><stop offset=".49" stop-color="#43365a"/>
+      <stop offset=".51" stop-color="#211c33"/><stop offset="1" stop-color="#1c1729"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".65" y2="1">
+      <stop stop-color="#f0e7ff"/><stop offset=".5" stop-color="#c4a4ff"/><stop offset="1" stop-color="#9765ff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#8243ed" stop-opacity=".34"/><stop offset="1" stop-color="#733ae9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fade">
+      <stop offset=".4" stop-color="white"/><stop offset="1"/>
+    </radialGradient>
+    <mask id="edge"><rect width="600" height="396" fill="url(#fade)"/></mask>
+    <pattern id="mesh" width="48" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 28M0 28L48 0" fill="none" stroke="#504267" stroke-width=".7"/>
+      <circle cx="24" cy="14" r="1.4" fill="#8463b6"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-60%" width="200%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="face" d="M-65-5L-9-37Q0-42 9-37L65-5Q74 0 65 5L9 37Q0 42-9 37L-65 5Q-74 0-65-5Z"/>
+    <g id="plate" stroke-linejoin="round">
+      <path d="M-69.5 0V12Q-69.5 15-65 17L-9 49Q0 54 9 49L65 17Q69.5 15 69.5 12V0" fill="url(#wall)" stroke="#8063b2"/>
+      <use xlink:href="#face" fill="url(#tile)" stroke="#ae94da" stroke-width="1.4"/>
+      <path d="M-51 20l14 8m5 3 3 1.8" stroke="#d7baff" stroke-linecap="round" stroke-width="2"/>
+    </g>
+    <g id="service">
+      <use xlink:href="#face" y="22" fill="#0d0815" filter="url(#glow)"/>
+      <use xlink:href="#face" y="17" stroke="#705298" fill="#281945"/>
+      <use xlink:href="#plate"/>
+      <use xlink:href="#face" transform="scale(.9)" fill="none" stroke="#8974b4" stroke-width=".7"/>
+    </g>
+    <path id="bus" d="M107 88L493 308M493 88L107 308"/>
+    <g id="packet">
+      <circle r="8" fill="#c599ff" filter="url(#glow)"/><circle r="3.3" fill="#fbf3ff"/>
+    </g>
+  </defs>
+  <rect width="600" height="396" fill="url(#mesh)" mask="url(#edge)"/>
+  <ellipse cx="300" cy="196" rx="295" ry="186" fill="url(#halo)"/>
+  <g fill="none">
+    <path d="M107 88L223 22H377L493 88V308L377 374H223L107 308Z" stroke="#745998" stroke-dasharray="3 6"/>
+    <path d="M107 88L30 132V264L107 308M493 88L570 132V264L493 308" stroke="#654887"/>
+    <use xlink:href="#bus" stroke="#9b62ff" stroke-width="9" filter="url(#glow)"/>
+    <use xlink:href="#bus" stroke="#caa7ff" stroke-width="2.3"/>
+    <use xlink:href="#bus" stroke="#8b68bf" y="7"/>
+  </g>
+  <use xlink:href="#packet" x="186" y="133"/>
+  <use xlink:href="#packet" x="400" y="141"/>
+  <use xlink:href="#packet" x="199" y="256"/>
+  <use xlink:href="#packet" x="420" y="266"/>
+  <use xlink:href="#service" x="107" y="78"/>
+  <use xlink:href="#service" x="493" y="78"/>
+  <use xlink:href="#service" x="107" y="298"/>
+  <use xlink:href="#service" x="493" y="298"/>
+  <g stroke="#e5d8ff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M90 68h34l2 24H88zM100 74v-8a7 7 0 0 1 14 0v8"/>
+    <path d="M475 67l18-9 18 9v19l-18 10-18-10zm0 0 18 10 18-10m-18 10v19m-9-33 18 9v7"/>
+    <rect x="87" y="285" width="40" height="26" rx="4"/>
+    <path d="M87 293h40m-33 11h8M478 307q5-5 5-14a10 10 0 0 1 20 0q0 9 5 14zM489 312q4 5 8 0m-4-32v3"/>
+  </g>
+  <g transform="translate(300 148) scale(1.36)">
+    <use xlink:href="#plate" y="36"/>
+    <use xlink:href="#face" y="33" fill="#c397ff" stroke="#c89fff" stroke-width="3" filter="url(#glow)"/>
+    <use xlink:href="#plate" y="18"/>
+    <use xlink:href="#face" y="14" fill="#cbadff" stroke="#bd92ff" stroke-width="4" filter="url(#glow)"/>
+    <use xlink:href="#plate"/>
+    <use xlink:href="#face" stroke="#f1eaff" fill="url(#glass)"/>
+    <use xlink:href="#face" transform="scale(.9)" fill="none" stroke="#ffffff" stroke-opacity=".6"/>
+    <g transform="matrix(1 .55 -1 .55 0 0)" fill="none" stroke="#43236f" stroke-width="3.4" stroke-linejoin="round">
+      <rect x="-16" y="-16" width="32" height="32" rx="4"/>
+      <path d="M-8-6H8M-8 0H8M-8 6H8M-22-8h6m-6 8h6m-6 8h6M16-8h6m-6 8h6m-6 8h6M-8-22v6m8-6v6m8-6v6M-8 16v6m8-6v6m8-6v6"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#d4c6ed" font-family="Consolas, monospace" font-size="17">
+    <text x="107" y="26">Orders</text>
+    <text x="493" y="26">Inventory</text>
+    <text x="107" y="380">Payments</text>
+    <text x="493" y="380">Notifications</text>
+    <text x="300" y="296" font-weight="bold" fill="#e6d6ff">RabbitMQ</text>
+  </g>
+</svg>

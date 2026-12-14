@@ -67,7 +67,7 @@ document.addEventListener("keydown", event => {
 document.addEventListener("click", event => {
   if (!header.contains(event.target)) closeMenu();
 });
-const desktopQuery = window.matchMedia("(min-width: 541px)");
+const desktopQuery = window.matchMedia("(min-width: 801px)");
 desktopQuery.addEventListener("change", closeMenu);
 
 const navLinks = [...navigation.querySelectorAll('a[href^="#"]')];
@@ -96,19 +96,5 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 updateScrollState();
 
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".about-grid, .experience-layout, .stack-category, .project-card, .highlights-grid article, .github-section, .contact-grid").forEach(element => {
-    element.classList.add("reveal");
-    observer.observe(element);
-  });
-}
-
+document.addEventListener("toggle", updateScrollState, true);
 document.addEventListener("languagechange", () => requestAnimationFrame(updateScrollState));

@@ -1,44 +1,40 @@
 # Portfólio de Bruno Rocha
 
-Site estático em inglês e português, com HTML, CSS e JavaScript puro. Sem instalação, build ou backend.
+[brunorocha-swe.github.io](https://brunorocha-swe.github.io/) reúne a experiência profissional de Bruno Rocha e seis projetos pessoais. O site usa HTML, CSS e JavaScript puro e funciona sem instalação, build ou backend.
 
-Site: https://brunorocha-swe.github.io/
+## Prévia local
 
-## Executar e publicar
+Abra `index.html` no navegador. Para servir a pasta por HTTP, execute `python -m http.server 8080 --bind 127.0.0.1` e acesse [localhost:8080](http://localhost:8080).
 
-Abra `index.html` no navegador. Os caminhos são relativos. Para uma prévia HTTP opcional, execute `python -m http.server 8080` e abra `http://localhost:8080`.
+O conteúdo inicial está em inglês. O seletor EN/PT salva a preferência no navegador quando há armazenamento local disponível. Os links, o currículo e as perguntas técnicas funcionam mesmo com JavaScript desativado.
 
-O repositório `brunorocha-swe/brunorocha-swe.github.io` publica automaticamente a branch `main`, pasta `/ (root)`, pelo GitHub Pages. O arquivo `.nojekyll` mantém os arquivos estáticos.
+## Projetos apresentados
 
-```sh
-git add index.html css js assets README.md .nojekyll
-git commit -m "Update portfolio"
-git push origin main
-```
+| Projeto | Decisão técnica em destaque |
+| --- | --- |
+| [Order Processing Platform](https://github.com/brunorocha-swe/Order-Processing-Platform) | Outbox transacional e consumidores idempotentes na recuperação de falhas do RabbitMQ |
+| IncidentOps | Reutilização das evidências coletadas ao retomar uma investigação offline |
+| Radar de Ofertas | Revisão de envios sem confirmação para evitar publicações duplicadas |
+| JobAgent AI | Busca por palavras quando o modelo local está indisponível |
+| Portaria | Retiradas em lote com bloqueio transacional e proteção contra duplicidade |
+| Podcast Studios | Reaproveitamento de etapas na montagem de vídeos |
 
-Em um novo repositório, configure **Settings → Pages → Deploy from a branch → main → / (root)** e ajuste canonical, `og:url` e URLs absolutas de compartilhamento.
+O Order Processing Platform tem [guia de demonstração](https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/demo-walkthrough.md), [decisões de arquitetura](https://github.com/brunorocha-swe/Order-Processing-Platform/tree/main/docs/adr) e [registro de testes](https://github.com/brunorocha-swe/Order-Processing-Platform/blob/main/docs/verification.md). O diagrama `assets/images/order-system.svg` ilustra os quatro serviços ligados ao broker. A captura `assets/images/order-trace.png` vem de `docs/images/order-trace.png` do projeto, sob licença MIT, e mostra uma execução local com pedidos fictícios e pagamentos simulados.
 
-## Personalizar
+As descrições dos outros cinco projetos se baseiam nas implementações e na documentação locais. Não há links para repositórios privados. O IncidentOps usa evidências fictícias e análise simulada. O Portaria é um MVP.
 
-- `js/main.js`: `PROFILE.github`, `PROFILE.linkedin`, `PROFILE.resume` e `PROFILE.photo`. A foto é opcional; coloque uma imagem otimizada em `assets/images/` ou mantenha `null`.
-- `assets/Bruno-Rocha-Resume.pdf`: currículo em inglês usado nos dois idiomas. Substitua o arquivo para atualizar o download.
-- `index.html`: experiência, tecnologias, conteúdo e links do projeto. Não adicione botões sem destinos reais.
-- `js/i18n.js`: traduções EN/PT, incluindo acessibilidade e imagens. Ao alterar textos em inglês, atualize as chaves e traduções. Carregue antes de `main.js`.
-- `css/style.css`: variáveis de cor, tipografia, espaçamento, bordas e largura em `:root`, além das regras responsivas.
-- O contato usa LinkedIn, sem formulário ou link de email sem configuração.
+Os números de experiência profissional seguem o currículo em inglês. A plataforma de varejo atende mais de 22 milhões de clientes ativos. A redução de até 90% se refere às chamadas a outros serviços em endpoints críticos na Pague Menos. A redução de 40% a 80% se refere ao carregamento de telas críticas na Compnet.
 
-O seletor EN/PT salva a preferência quando o armazenamento local está disponível. Sem JavaScript, o conteúdo permanece em inglês; a configuração dinâmica de links e o menu móvel exigem JavaScript.
+## Manutenção
 
-## Conteúdo e evidências
+- Edite o conteúdo e os destinos dos links em `index.html`. Mantenha as URLs de perfil e o caminho do currículo em sincronia com `PROFILE` em `js/main.js`.
+- Em `js/i18n.js`, use o texto em inglês de cada nó como chave, incluindo a numeração das seções. Confira também os atributos de acessibilidade e metadados.
+- Substitua `assets/Bruno-Rocha-Resume.pdf` para atualizar o currículo nos dois idiomas.
+- Em `css/style.css`, o menu muda de formato até 800 px. Mantenha a consulta de mídia de `js/main.js` alinhada com esse limite.
+- Ao alterar o CSS ou os scripts, atualize os parâmetros de versão em `index.html`. Se mudar `assets/images/social-preview.svg`, exporte também `social-preview.png` em 1200 × 630.
 
-A experiência segue o currículo fornecido: PerformaIT/Pague Menos, Onset Tecnologia/Compnet e Distrito. 22M+ refere-se aos clientes ativos da plataforma de varejo; até 90% refere-se à redução de requisições downstream em endpoints críticos; 40–80% refere-se ao tempo de carregamento de telas críticas. Esses resultados não são métricas do projeto pessoal.
+## Verificação e publicação
 
-O projeto em destaque é [Order-Processing-Platform](https://github.com/brunorocha-swe/Order-Processing-Platform). A descrição foi conferida com o README público em 18/10/2026. O screenshot `assets/images/order-trace.png` foi obtido de `docs/images/order-trace.png` desse repositório, sob licença MIT. Mostra uma demonstração local real com pedidos fictícios e pagamentos simulados, sem alegações de uso em produção ou testes de carga. O projeto implementa outbox próprio, inbox, saga com compensação, retries limitados, DLQ e OpenTelemetry; não se atribui MassTransit ou Redis a ele.
+Antes de publicar, teste os dois idiomas em telas pequenas e grandes, expanda os seis detalhes e confira os links, o menu por teclado, a persistência do idioma e o download do currículo. Execute `node --check js/main.js`, `node --check js/i18n.js` e `git diff --check`.
 
-Smart Wishlist e Building Access Management foram removidos da vitrine enquanto não há implementações verificadas para apresentar. A stack se baseia no currículo, no contexto profissional fornecido e no projeto público, sem níveis de domínio presumidos.
-
-## Compartilhamento e acessibilidade
-
-`assets/images/social-preview.png` tem 1200 × 630 pixels. Open Graph e Twitter Card usam sua URL HTTPS absoluta. O SVG é a fonte gráfica; após editá-lo, exporte novamente o PNG.
-
-HTML semântico, foco visível, navegação ativa, menu com estado acessível e respeito a `prefers-reduced-motion`. As imagens têm dimensões explícitas; o trace da seção de projetos usa carregamento tardio.
+O GitHub Pages publica a raiz da branch `main` de `brunorocha-swe/brunorocha-swe.github.io`. O arquivo `.nojekyll` mantém os arquivos estáticos.
